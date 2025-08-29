@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}follow up plaintes{% endblock %}
+
+{% block content %}
+<section id="create-section">
+    <div class="create-container">
+        <h1>Create a New Complaint</h1>
+        <form method="post" action="{% url 'create_plainte' %}">
+            {% csrf_token %}
+            <label for="text">numero_Dormitory</label>
+            <input type="text" name="numero_cite" placeholder="Number of Dormitory   " required>
+            <label for="nom_etudiant">name of student</label>
+            <input type="text" name="nom_etudiant" placeholder="name of student" required>
+            <label for="chambre">Room</label>
+            <input type="text" name="chambre" placeholder="Room" required>
+
+            <label for="types">Types</label>
+            <select id="types" name="types">
+                <option value="Hygiène">Hygiene</option>
+                <option value="Équipement">Equipment</option>
+                <option value="Voisinage">Neighborhood</option>
+                <option value="Autre">Other</option>
+            </select>
+
+            <input type="password" name="password" placeholder="Password" required>
+            <textarea name="description" placeholder="Description" required></textarea>
+            <input type="date" name="date_soumission" placeholder="Submission Date" required>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</section>
+
+{% endblock %}
+

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}follow up plaintes{% endblock %}
+
+{% block content %}
+<section id="admin-login-section">
+    <div class="admin-login-container">
+        <h1>Admin Login</h1>
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="nom" placeholder="name of Admin" required>
+    <input type="password" name="password" placeholder="password" required>
+    <button type="submit">Connexion</button>
+</form>
+
+{% if erreur %}
+    <p style="color: red;">{{ erreur }}</p>
+{% endif %}
+        <a href="{% url 'home' %}" class="btn btn-secondary">Return to home </a>
+    </div>
+</section>
+
+{% endblock %}
